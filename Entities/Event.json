@@ -1,0 +1,70 @@
+{
+  "name": "Event",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "T\u00edtulo do evento ou tarefa"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detalhes adicionais"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "tarefa",
+        "prova",
+        "reuniao",
+        "compromisso",
+        "conta"
+      ],
+      "default": "tarefa",
+      "description": "Tipo do evento"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data e hora de in\u00edcio"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Data e hora de t\u00e9rmino"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pendente",
+        "concluido"
+      ],
+      "default": "pendente",
+      "description": "Status da tarefa"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "baixa",
+        "media",
+        "alta"
+      ],
+      "default": "media",
+      "description": "Prioridade"
+    },
+    "notifications_enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Habilitar notifica\u00e7\u00f5es para este evento"
+    },
+    "is_continuous": {
+      "type": "boolean",
+      "default": false,
+      "description": "Se a conta \u00e9 cont\u00ednua (recorrente)"
+    }
+  },
+  "required": [
+    "title",
+    "start_date",
+    "type"
+  ]
+}
